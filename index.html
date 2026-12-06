@@ -151,8 +151,6 @@ a{color:inherit}
 <style>
 .listen{display:none}
 .listen.on{display:block}
-.listen .player{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;margin:0 0 22px}
-.listen .player iframe{width:100%;height:100%;border:0;display:block}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin:0;padding:0;list-style:none}
 .card{background:none;border:2px solid var(--line);border-radius:14px;padding:0;cursor:pointer;text-align:left;overflow:hidden;color:var(--txt);font:inherit}
 .card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -162,7 +160,6 @@ a{color:inherit}
 <section class="band listen" id="escuchar" aria-labelledby="h-listen">
   <div class="wrap">
     <h2 id="h-listen">Escuchar sesión</h2>
-    <div class="player" id="player"></div>
     <ul class="cards" id="cards"></ul>
   </div>
 </section>
@@ -182,27 +179,20 @@ const SESIONES = [
 (function(){
   if(!SESIONES.length) return;
   const sec = document.getElementById('escuchar');
-  const player = document.getElementById('player');
   const list = document.getElementById('cards');
   sec.classList.add('on');
-  function play(i, auto){
-    const s = SESIONES[i];
-    player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(s.id)+(auto?'?autoplay=1':'')+'" title="'+s.title.replace(/"/g,'')+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-    list.querySelectorAll('.card').forEach((c,j)=>c.classList.toggle('sel', j===i));
-    player.scrollIntoView({behavior:'smooth', block:'center'});
-  }
-  SESIONES.forEach((s,i)=>{
+  SESIONES.forEach((s)=>{
     const li = document.createElement('li');
-    const b = document.createElement('button');
-    b.className = 'card';
-    b.type = 'button';
-    b.innerHTML = '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+encodeURIComponent(s.id)+'/hqdefault.jpg"><span></span>';
-    b.querySelector('span').textContent = s.title;
-    b.addEventListener('click', ()=>play(i, true));
-    li.appendChild(b);
+    const a = document.createElement('a');
+    a.className = 'card';
+    a.href = 'https://www.youtube.com/watch?v='+encodeURIComponent(s.id);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.innerHTML = '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+encodeURIComponent(s.id)+'/hqdefault.jpg"><span></span>';
+    a.querySelector('span').textContent = s.title;
+    li.appendChild(a);
     list.appendChild(li);
   });
-  play(0, false);
 })();
 </script>
 
